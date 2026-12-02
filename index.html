@@ -129,7 +129,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 220px;
+      width: 275px;
       cursor: pointer;
       transform-origin: center center;
     }
@@ -459,7 +459,7 @@
         if (offset < -len / 2) offset += len;
 
         const angle = (offset / len) * Math.PI * 2;
-        const radiusX = len === 1 ? 0 : Math.min(175, 95 + len * 20);
+        const radiusX = len === 1 ? 0 : Math.min(185, 105 + len * 20);
         const radiusZ = len === 1 ? 0 : 120;
 
         const x = Math.sin(angle) * radiusX;
