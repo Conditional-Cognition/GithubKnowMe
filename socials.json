@@ -1,4 +1,11 @@
 {
+  "box0": {
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Gmail_logo.png",
+    "name": "G-Mail",
+    "ign": "storageunit199@gmail.com",
+    "hover_text": "Click to copy email",
+    "copy_text": "storageunit199@gmail.com"
+  }
   "box1": {
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/98/Discord_logo.svg/1920px-Discord_logo.svg.png",
     "name": "Discord",
