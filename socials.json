@@ -19,5 +19,12 @@
     "ign": "Cndtnl_Cognition",
     "hover_text": "Click to copy IGN",
     "copy_text": "Cndtnl_Cognition"
+  },
+  "box4": {
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Github_logo_svg.svg/960px-Github_logo_svg.svg.png",
+    "name": "Github",
+    "ign": "Conditional-Cognition",
+    "hover_text": "Click to copy link",
+    "copy_text": "https://github.com/Conditional-Cognition"
   }
 }
