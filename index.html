@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cndtnl_Cognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Titillium Web';
+      src: url('./TitilliumWeb-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Titillium Web';
+      src: url('./TitilliumWeb-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0c0d10;
+      --surface: #15171e;
+      --surface-hover: #1c1f28;
+      --border: #272b38;
+      --border-active: #5a78ff;
+      --text-main: #f1f3f9;
+      --text-muted: #9399ad;
+      --accent: #6c8aff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Titillium Web', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+      line-height: 1.55;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      margin-bottom: 2.25rem;
+      user-select: none;
+    }
+
+    .carousel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .carousel-stage {
+      position: relative;
+      flex: 1;
+      height: 220px;
+      perspective: 1000px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+    }
+
+    .carousel-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .cog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: left;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s ease,
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .carousel-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      cursor: pointer;
+      transform-origin: center center;
+    }
+
+    .carousel-item.is-active {
+      border-color: var(--border-active);
+      background: var(--surface-hover);
+    }
+
+    .carousel-item:not(.is-active):hover {
+      border-color: #3d4459;
+    }
+
+    .card-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1f232e;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-logo-fallback {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .card-handle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      word-break: break-all;
+    }
+
+    .copy-hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 0.45rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .carousel-item.is-active:hover .copy-hint,
+    .carousel-item.copied .copy-hint {
+      opacity: 1;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: 'Titillium Web', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 150;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-active);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.45rem;
+      align-items: center;
+      margin-top: 0.65rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-block {
+      padding: 0.25rem 0;
+    }
+
+    .info-block.left {
+      text-align: left;
+    }
+
+    .info-block.center {
+      text-align: center;
+    }
+
+    .info-block.right {
+      text-align: right;
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 0.15rem;
+    }
+
+    .info-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .bio-card {
+      width: 100%;
+    }
+
+    .bio-card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .bio-card p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      text-align: left;
+    }
+
+    .bio-card p + p {
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 580px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-block.left,
+      .info-block.center,
+      .info-block.right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Cndtnl_Cognition</h1>
+      <div class="subtitle">aka Cog / Conditional_Cognition</div>
+    </header>
+
+    <section class="carousel-wrapper" id="carouselWrapper" aria-label="Social Links Carousel">
+      <div class="carousel-row">
+        <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous">&#8592;</button>
+        <div class="carousel-stage" id="carouselStage" tabindex="0">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+        <button class="nav-btn" id="nextBtn" type="button" aria-label="Next">&#8594;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-block left">
+        <div class="info-label">Age</div>
+        <div class="info-value" id="ageValue">--</div>
+        <div class="info-sub">Born 21 Nov 2010</div>
+      </div>
+
+      <div class="info-block center">
+        <div class="info-label">Occupation</div>
+        <div class="info-value">Year 10 School Student</div>
+        <div class="info-sub">Australia</div>
+      </div>
+
+      <div class="info-block right">
+        <div class="info-label">Timezone</div>
+        <div class="info-value" id="melbourneTime">--:--:--</div>
+        <div class="info-sub" id="melbourneZone">Australia/Melbourne</div>
+      </div>
+    </section>
+
+    <section class="cog-card bio-card">
+      <h2>Description</h2>
+      <div id="descContent">
+        <p>Description not done or not loaded...</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FALLBACK_SOCIALS = {
+      box1: {
+        logo: "logos/square_image_1.png",
+        name: "Socials ain't loaded",
+        ign: "Fuck",
+        hover_text: "Click to copy nothing",
+        copy_text: "why did you copy this"
+      }
+    };
+
+    let items = [];
+    let currentIndex = 0;
+    let isHovering = false;
+    let wheelCooldown = false;
+
+    const stage = document.getElementById("carouselStage");
+    const track = document.getElementById("carouselTrack");
+    const dotsContainer = document.getElementById("carouselDots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function resolveLogoSrc(logoValue) {
+      if (!logoValue || typeof logoValue !== "string") return "";
+      const trimmed = logoValue.trim();
+      if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) {
+        return trimmed;
+      }
+      if (trimmed.startsWith("./") || trimmed.startsWith("/")) {
+        return trimmed;
+      }
+      return `./${trimmed}`;
+    }
+
+    function calculateAge(birthYear, birthMonth, birthDay) {
+      const now = new Date();
+      const melbourneNow = new Date(now.toLocaleString("en-US", { timeZone: "Australia/Melbourne" }));
+      let age = melbourneNow.getFullYear() - birthYear;
+      const monthDiff = (melbourneNow.getMonth() + 1) - birthMonth;
+      if (monthDiff < 0 || (monthDiff === 0 && melbourneNow.getDate() < birthDay)) {
+        age--;
+      }
+      return age;
+    }
+
+    function updateAgeAndClock() {
+      document.getElementById("ageValue").textContent = calculateAge(2010, 11, 21) + " years old";
+
+      const now = new Date();
+      const timeStr = new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Melbourne",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(now);
+
+      const zoneParts = new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Melbourne",
+        timeZoneName: "short"
+      }).formatToParts(now);
+      const tzShort = zoneParts.find(p => p.type === "timeZoneName")?.value || "AEST/AEDT";
+
+      document.getElementById("melbourneTime").textContent = timeStr;
+      document.getElementById("melbourneZone").textContent = `Melbourne (${tzShort})`;
+    }
+
+    function normalizeIndex(index, len) {
+      return ((index % len) + len) % len;
+    }
+
+    function goToSlide(index) {
+      if (!items.length) return;
+      currentIndex = normalizeIndex(index, items.length);
+      renderPositions();
+    }
+
+    function stepSlide(delta) {
+      goToSlide(currentIndex + delta);
+    }
+
+    function renderPositions() {
+      const len = items.length;
+      const cards = track.querySelectorAll(".carousel-item");
+      const dots = dotsContainer.querySelectorAll(".dot");
+
+      cards.forEach((card, idx) => {
+        let offset = idx - currentIndex;
+        if (offset > len / 2) offset -= len;
+        if (offset < -len / 2) offset += len;
+
+        const angle = (offset / len) * Math.PI * 2;
+        const radiusX = len === 1 ? 0 : Math.min(175, 95 + len * 20);
+        const radiusZ = len === 1 ? 0 : 120;
+
+        const x = Math.sin(angle) * radiusX;
+        const z = (Math.cos(angle) - 1) * radiusZ;
+        const scale = len === 1 ? 1 : 0.72 + ((Math.cos(angle) + 1) / 2) * 0.28;
+        const opacity = len === 1 ? 1 : 0.35 + ((Math.cos(angle) + 1) / 2) * 0.65;
+        const zIndex = Math.round(((Math.cos(angle) + 1) / 2) * 100);
+
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = zIndex;
+
+        if (idx === currentIndex) {
+          card.classList.add("is-active");
+        } else {
+          card.classList.remove("is-active");
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentIndex);
+      });
+    }
+
+    function buildCarousel(dataObj) {
+      items = Object.values(dataObj);
+      track.innerHTML = "";
+      dotsContainer.innerHTML = "";
+
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "cog-card carousel-item";
+
+        const logoWrap = document.createElement("div");
+        logoWrap.className = "card-logo-wrap";
+
+        const resolvedSrc = resolveLogoSrc(item.logo);
+        if (resolvedSrc) {
+          const img = document.createElement("img");
+          img.src = resolvedSrc;
+          img.alt = item.name;
+          img.referrerPolicy = "no-referrer";
+          img.onerror = () => {
+            logoWrap.innerHTML = `<span class="card-logo-fallback">${(item.name || "?")[0].toUpperCase()}</span>`;
+          };
+          logoWrap.appendChild(img);
+        } else {
+          logoWrap.innerHTML = `<span class="card-logo-fallback">${(item.name || "?")[0].toUpperCase()}</span>`;
+        }
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.name;
+
+        const handle = document.createElement("div");
+        handle.className = "card-handle";
+        handle.textContent = item.ign;
+
+        const defaultHoverText = item.hover_text || "Click to copy";
+        const textToCopy = item.copy_text ?? item.ign;
+
+        const hint = document.createElement("div");
+        hint.className = "copy-hint";
+        hint.textContent = defaultHoverText;
+
+        card.appendChild(logoWrap);
+        card.appendChild(title);
+        card.appendChild(handle);
+        card.appendChild(hint);
+
+        card.addEventListener("click", () => {
+          if (idx !== currentIndex) {
+            goToSlide(idx);
+          } else if (navigator.clipboard && textToCopy) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+              hint.textContent = "Copied!";
+              card.classList.add("copied");
+              setTimeout(() => {
+                hint.textContent = defaultHoverText;
+                card.classList.remove("copied");
+              }, 1400);
+            });
+          }
+        });
+
+        track.appendChild(card);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `Go to ${item.name}`);
+        dot.addEventListener("click", () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      renderPositions();
+    }
+
+    async function initSocials() {
+      try {
+        const response = await fetch("./socials.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Missing JSON");
+        const json = await response.json();
+        buildCarousel(json);
+      } catch (err) {
+        buildCarousel(FALLBACK_SOCIALS);
+      }
+    }
+
+    function renderMarkdownLite(mdText) {
+      const escaped = mdText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      const blocks = escaped.trim().split(/\n\s*\n/);
+      return blocks.map(block => {
+        const formatted = block
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/`(.+?)`/g, "<code>$1</code>")
+          .replace(/\n/g, "<br>");
+        return `<p>${formatted}</p>`;
+      }).join("");
+    }
+
+    async function initDescription() {
+      const descEl = document.getElementById("descContent");
+      try {
+        const response = await fetch("./desc.md", { cache: "no-store" });
+        if (!response.ok) return;
+        const md = await response.text();
+        if (md.trim()) {
+          descEl.innerHTML = renderMarkdownLite(md);
+        }
+      } catch (err) {
+      }
+    }
+
+    prevBtn.addEventListener("click", () => stepSlide(-1));
+    nextBtn.addEventListener("click", () => stepSlide(1));
+
+    stage.addEventListener("mouseenter", () => {
+      isHovering = true;
+    });
+
+    stage.addEventListener("mouseleave", () => {
+      isHovering = false;
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!isHovering && document.activeElement !== stage) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepSlide(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepSlide(1);
+      }
+    });
+
+    stage.addEventListener("wheel", (e) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) < 8) return;
+      e.preventDefault();
+      if (wheelCooldown) return;
+      wheelCooldown = true;
+      stepSlide(delta > 0 ? 1 : -1);
+      setTimeout(() => {
+        wheelCooldown = false;
+      }, 260);
+    }, { passive: false });
+
+    let touchStartX = 0;
+    stage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 35) {
+        stepSlide(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    updateAgeAndClock();
+    setInterval(updateAgeAndClock, 1000);
+    initSocials();
+    initDescription();
+  </script>
+</body>
+</html>

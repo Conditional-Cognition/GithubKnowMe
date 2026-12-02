@@ -1,0 +1,23 @@
+{
+  "box1": {
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/98/Discord_logo.svg/1920px-Discord_logo.svg.png",
+    "name": "Discord",
+    "ign": "@Cndtnl_Cognition",
+    "hover_text": "Click to copy Username",
+    "copy_text": "cndtnl_cognition"
+  },
+  "box2": {
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg",
+    "name": "Youtube",
+    "ign": "@Cndtnl_Cognition",
+    "hover_text": "Click to copy link",
+    "copy_text": "https://www.youtube.com/@Cndtnl_Cognition"
+  },
+  "box3": {
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/14/Minecraft_Logo.png",
+    "name": "Minecraft",
+    "ign": "Cndtnl_Cognition",
+    "hover_text": "Click to copy IGN",
+    "copy_text": "Cndtnl_Cognition"
+  }
+}
