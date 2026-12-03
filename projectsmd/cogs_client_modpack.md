@@ -14,7 +14,7 @@ It has [SVC](https://modrinth.com/mod/simple-voice-chat), a few [performance mod
 | # | Link | desc |
 | :--- | :--- | :--- |
 | 1 | [e4all](https://modrinth.com/mod/e4all) | World Hosting Mod thats actually good. Fork of e4mc that adds a lil more compatibility |
-| 2 | [Screenshot Gallery](https://modrinth.com/mod/screenshot-gallery) | Screenshot viewer mod that I installed but literally any works|
+| 2 | [Screenshot Gallery](https://modrinth.com/mod/screenshot-gallery) | Screenshot viewer mod that I installed but literally any works |
 
 The game is what matters, may as well make it actually enjoyable.
 
