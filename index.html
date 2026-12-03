@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cndtnl_Cognition</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -24,14 +25,15 @@
     }
 
     :root {
-      --bg: #0c0d10;
-      --surface: #15171e;
-      --surface-hover: #1c1f28;
-      --border: #272b38;
-      --border-active: #5a78ff;
-      --text-main: #f1f3f9;
-      --text-muted: #9399ad;
-      --accent: #6c8aff;
+      --bg: #000000;
+      --surface: #16171c;
+      --surface-hover: #1f2128;
+      --border: #272932;
+      --border-active: #ff9b23;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #ff9b23;
+      --accent-glow: rgba(255, 155, 35, 0.14);
     }
 
     * {
@@ -50,7 +52,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 3rem 1.25rem;
+      padding: 3rem 1.25rem 4.5rem;
       line-height: 1.55;
     }
 
@@ -75,7 +77,7 @@
     .subtitle {
       font-size: 1.15rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--accent);
       margin-top: 0.35rem;
     }
 
@@ -91,13 +93,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      width: 100%;
     }
 
     .carousel-stage {
       position: relative;
       flex: 1;
+      min-width: 0;
       height: 220px;
-      perspective: 1000px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -109,7 +112,6 @@
       position: relative;
       width: 100%;
       height: 100%;
-      transform-style: preserve-3d;
     }
 
     .cog-card {
@@ -118,11 +120,12 @@
       border-radius: 14px;
       padding: 1.25rem;
       text-align: left;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 0.45s ease,
                   border-color 0.25s ease,
-                  background-color 0.25s ease;
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .carousel-item {
@@ -137,10 +140,11 @@
     .carousel-item.is-active {
       border-color: var(--border-active);
       background: var(--surface-hover);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 18px var(--accent-glow);
     }
 
     .carousel-item:not(.is-active):hover {
-      border-color: #3d4459;
+      border-color: #3d414f;
     }
 
     .card-logo-wrap {
@@ -148,7 +152,7 @@
       height: 48px;
       border-radius: 10px;
       overflow: hidden;
-      background: #1f232e;
+      background: var(--bg);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -185,6 +189,7 @@
 
     .copy-hint {
       font-size: 0.78rem;
+      font-weight: 600;
       color: var(--accent);
       margin-top: 0.45rem;
       opacity: 0;
@@ -212,12 +217,13 @@
       justify-content: center;
       flex-shrink: 0;
       z-index: 150;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .nav-btn:hover {
       background: var(--surface-hover);
       border-color: var(--border-active);
+      color: var(--accent);
     }
 
     .carousel-dots {
@@ -251,7 +257,10 @@
     }
 
     .info-block {
-      padding: 0.25rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
     }
 
     .info-block.left {
@@ -271,7 +280,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--accent);
     }
 
     .info-value {
@@ -294,7 +303,7 @@
       font-size: 1.25rem;
       font-weight: 600;
       margin-bottom: 0.65rem;
-      color: var(--text-main);
+      color: var(--accent);
       text-align: center;
     }
 
@@ -308,6 +317,14 @@
       margin-top: 0.75rem;
     }
 
+    .bio-card code {
+      background: var(--bg);
+      color: var(--accent);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
     @media (max-width: 580px) {
       .info-grid {
         grid-template-columns: 1fr;
@@ -319,13 +336,97 @@
         text-align: left;
       }
     }
+
+    .hazard-strip {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      z-index: 10;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--accent) 0px,
+        var(--accent) 16px,
+        var(--surface) 16px,
+        var(--surface) 32px
+      );
+      background-size: 100% 45.25px;
+    }
+
+    .hazard-left {
+      left: calc(50% - 384px - 24px);
+      animation: hazardScrollDown 1.6s linear infinite;
+    }
+
+    .hazard-right {
+      right: calc(50% - 384px - 24px);
+      animation: hazardScrollUp 1.6s linear infinite;
+    }
+
+    @keyframes hazardScrollDown {
+      from { background-position: 0 0; }
+      to   { background-position: 0 45.25px; }
+    }
+
+    @keyframes hazardScrollUp {
+      from { background-position: 0 45.25px; }
+      to   { background-position: 0 0; }
+    }
+
+    @media (max-width: 860px) {
+      .hazard-strip {
+        display: none;
+      }
+    }
+
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      z-index: 20;
+    }
+
+    .footer-left {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .site-footer.show-left-note .footer-left {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 580px) {
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.25rem;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="hazard-strip hazard-left" aria-hidden="true"></div>
+  <div class="hazard-strip hazard-right" aria-hidden="true"></div>
+
   <main class="container">
     <header>
-      <h1>Cndtnl_Cognition</h1>
-      <div class="subtitle">aka Cog / Conditional_Cognition</div>
+      <h1><img src="./header.png" alt="Cndtnl_Cognition"></h1>
+      <div class="subtitle">Cndtnl_Cognition / Cog / Conditional_Cognition</div>
     </header>
 
     <section class="carousel-wrapper" id="carouselWrapper" aria-label="Social Links Carousel">
@@ -347,9 +448,9 @@
       </div>
 
       <div class="info-block center">
-        <div class="info-label">Occupation</div>
-        <div class="info-value">Year 10 School Student</div>
-        <div class="info-sub">Australia</div>
+        <div class="info-label">Favoruite Colour</div>
+        <div class="info-value">#ff9b23</div>
+        <div class="info-sub">Used in website highlights</div>
       </div>
 
       <div class="info-block right">
@@ -366,6 +467,11 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <span class="footer-left" id="footerLeft"></span>
+    <span class="footer-right" id="footerRight">Powered by Github Pages.</span>
+  </footer>
 
   <script>
     const FALLBACK_SOCIALS = {
@@ -460,23 +566,22 @@
 
         const angle = (offset / len) * Math.PI * 2;
         const radiusX = len === 1 ? 0 : Math.min(185, 105 + len * 20);
-        const radiusZ = len === 1 ? 0 : 120;
 
         const x = Math.sin(angle) * radiusX;
-        const z = (Math.cos(angle) - 1) * radiusZ;
         const scale = len === 1 ? 1 : 0.72 + ((Math.cos(angle) + 1) / 2) * 0.28;
         const opacity = len === 1 ? 1 : 0.35 + ((Math.cos(angle) + 1) / 2) * 0.65;
         const zIndex = Math.round(((Math.cos(angle) + 1) / 2) * 100);
 
-        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        card.style.opacity = opacity.toFixed(3);
-        card.style.zIndex = zIndex;
-
         if (idx === currentIndex) {
+          card.style.transform = "translate(-50%, -50%)";
           card.classList.add("is-active");
         } else {
+          card.style.transform = `translate(calc(-50% + ${Math.round(x)}px), -50%) scale(${scale.toFixed(3)})`;
           card.classList.remove("is-active");
         }
+
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = zIndex;
       });
 
       dots.forEach((dot, idx) => {
@@ -599,6 +704,46 @@
       }
     }
 
+    const carouselWrapper = document.getElementById("carouselWrapper");
+    const siteFooter = document.getElementById("siteFooter");
+    const footerLeft = document.getElementById("footerLeft");
+    const footerRight = document.getElementById("footerRight");
+
+    let footerConfig = {
+      carousel_hover_note: "Yes, the carousel's a little blurry. No, its not on purpose.",
+      footer_hover_note: "Made by the man himself.",
+      right_text: "Powered by Github Pages."
+    };
+
+    carouselWrapper.addEventListener("mouseenter", () => {
+      footerLeft.textContent = footerConfig.carousel_hover_note;
+      siteFooter.classList.add("show-left-note");
+    });
+
+    carouselWrapper.addEventListener("mouseleave", () => {
+      siteFooter.classList.remove("show-left-note");
+    });
+
+    siteFooter.addEventListener("mouseenter", () => {
+      footerLeft.textContent = footerConfig.footer_hover_note;
+      siteFooter.classList.add("show-left-note");
+    });
+
+    siteFooter.addEventListener("mouseleave", () => {
+      siteFooter.classList.remove("show-left-note");
+    });
+
+    async function initFooter() {
+      try {
+        const response = await fetch("./footer.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        footerConfig = { ...footerConfig, ...data };
+        footerRight.textContent = footerConfig.right_text;
+      } catch (err) {
+      }
+    }
+
     prevBtn.addEventListener("click", () => stepSlide(-1));
     nextBtn.addEventListener("click", () => stepSlide(1));
 
@@ -649,6 +794,7 @@
     setInterval(updateAgeAndClock, 1000);
     initSocials();
     initDescription();
+    initFooter();
   </script>
 </body>
 </html>
