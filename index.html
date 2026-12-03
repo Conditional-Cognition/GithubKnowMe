@@ -26,8 +26,8 @@
 
     :root {
       --bg: #000000;
-      --surface: #16171c;
-      --surface-hover: #1f2128;
+      --surface: #201D28;
+      --surface-hover: #292534;
       --border: #272932;
       --border-active: #ff9b23;
       --text-main: #f3f4f6;
@@ -51,7 +51,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 3rem 1.25rem 4.5rem;
       line-height: 1.55;
     }
@@ -325,6 +325,184 @@
       border: 1px solid var(--border);
     }
 
+    .projects-section {
+      width: 100%;
+      margin-top: 1.75rem;
+    }
+
+    .projects-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-search {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.65rem 0.95rem;
+      color: var(--text-main);
+      font-family: 'Titillium Web', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-search::placeholder {
+      color: var(--text-muted);
+    }
+
+    .project-search:focus {
+      background: var(--surface-hover);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 14px var(--accent-glow);
+    }
+
+    .sort-controls-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .sort-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .sort-scroll {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      flex: 1;
+      min-width: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--text-main) var(--border);
+    }
+
+    .sort-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .sort-scroll::-webkit-scrollbar-track {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .sort-scroll::-webkit-scrollbar-thumb {
+      background: var(--text-main);
+      border-radius: 999px;
+    }
+
+    .sort-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--text-muted);
+      border-radius: 10px;
+      padding: 0.35rem 0.75rem;
+      color: var(--text-main);
+      font-family: 'Titillium Web', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sort-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--text-main);
+    }
+
+    .sort-btn.active {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      color: var(--accent);
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card {
+      width: 100%;
+      height: auto;
+      border-color: var(--text-main);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .project-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-md {
+      color: var(--text-muted);
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    .project-md p + p,
+    .project-md p + ul,
+    .project-md ul + p,
+    .project-md ul + ul {
+      margin-top: 0.6rem;
+    }
+
+    .project-md ul {
+      padding-left: 1.25rem;
+    }
+
+    .project-md h3,
+    .project-md h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 0.7rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-md a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .project-md a:hover {
+      opacity: 0.85;
+    }
+
+    .project-md code {
+      background: var(--bg);
+      color: var(--accent);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
     @media (max-width: 580px) {
       .info-grid {
         grid-template-columns: 1fr;
@@ -466,6 +644,34 @@
         <p>Description not done or not loaded...</p>
       </div>
     </section>
+
+    <section class="projects-section" id="projectsSection" aria-label="Project Browser">
+      <div class="projects-toolbar">
+        <input
+          type="search"
+          id="projectSearch"
+          class="project-search"
+          placeholder="Search..."
+          aria-label="Search projects"
+        />
+        <div class="sort-controls-wrap">
+          <span class="sort-label">Sort by:</span>
+          <div class="sort-scroll" role="group" aria-label="Sort projects">
+            <button type="button" class="sort-btn active" data-sort="date-desc">Date (Newest first)</button>
+            <button type="button" class="sort-btn" data-sort="date-asc">Date (Oldest first)</button>
+            <button type="button" class="sort-btn" data-sort="name-asc">Name (A-Z)</button>
+            <button type="button" class="sort-btn" data-sort="name-desc">Name (Z-A)</button>
+          </div>
+        </div>
+      </div>
+      <div class="projects-list" id="projectsList">
+        <div class="cog-card project-card">
+          <div class="project-md">
+            <p>Loading projects...</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="siteFooter">
@@ -488,6 +694,10 @@
     let currentIndex = 0;
     let isHovering = false;
     let wheelCooldown = false;
+
+    let projects = [];
+    let sortMode = "date-desc";
+    let searchTerm = "";
 
     const stage = document.getElementById("carouselStage");
     const track = document.getElementById("carouselTrack");
@@ -674,21 +884,109 @@
       }
     }
 
-    function renderMarkdownLite(mdText) {
-      const escaped = mdText
+    function sanitizeUrl(url) {
+      const trimmed = (url || "").trim();
+      if (/^(https?:\/\/|mailto:|#|\.{0,2}\/)/i.test(trimmed)) {
+        return trimmed;
+      }
+      return "#";
+    }
+
+    function formatInline(text) {
+      const escaped = text
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
 
-      const blocks = escaped.trim().split(/\n\s*\n/);
-      return blocks.map(block => {
-        const formatted = block
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\*(.+?)\*/g, "<em>$1</em>")
-          .replace(/`(.+?)`/g, "<code>$1</code>")
-          .replace(/\n/g, "<br>");
-        return `<p>${formatted}</p>`;
-      }).join("");
+      return escaped
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+          const safeHref = sanitizeUrl(href);
+          const ext = /^https?:\/\//i.test(safeHref) ? ' target="_blank" rel="noopener noreferrer"' : "";
+          return `<a href="${safeHref}"${ext}>${label}</a>`;
+        })
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`(.+?)`/g, "<code>$1</code>");
+    }
+
+    function renderMarkdownBlocks(mdText) {
+      const lines = mdText.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let para = [];
+      let list = [];
+
+      function flushPara() {
+        if (para.length) {
+          out.push(`<p>${para.map(formatInline).join("<br>")}</p>`);
+          para = [];
+        }
+      }
+
+      function flushList() {
+        if (list.length) {
+          out.push(`<ul>${list.map(item => `<li>${formatInline(item)}</li>`).join("")}</ul>`);
+          list = [];
+        }
+      }
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          flushPara();
+          flushList();
+          continue;
+        }
+
+        const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
+        if (headingMatch) {
+          flushPara();
+          flushList();
+          out.push(`<h3>${formatInline(headingMatch[1])}</h3>`);
+          continue;
+        }
+
+        const listMatch = line.match(/^[-*+]\s+(.+)$/);
+        if (listMatch) {
+          flushPara();
+          list.push(listMatch[1]);
+          continue;
+        }
+
+        flushList();
+        para.push(line);
+      }
+
+      flushPara();
+      flushList();
+      return out.join("");
+    }
+
+    function parseProjectMarkdown(rawMd, fallbackTitle) {
+      let title = fallbackTitle;
+      let dateStr = "";
+      let body = rawMd;
+
+      const fmMatch = rawMd.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+      if (fmMatch) {
+        body = fmMatch[2];
+        fmMatch[1].split(/\r?\n/).forEach(line => {
+          const colonIdx = line.indexOf(":");
+          if (colonIdx === -1) return;
+          const key = line.slice(0, colonIdx).trim().toLowerCase();
+          const val = line.slice(colonIdx + 1).trim().replace(/^["']|["']$/g, "");
+          if (key === "title" || key === "name") title = val || title;
+          if (key === "date") dateStr = val;
+        });
+      } else {
+        const h1Match = body.match(/^\s*#\s+(.+)\r?\n?/);
+        if (h1Match) {
+          title = h1Match[1].trim();
+          body = body.slice(h1Match[0].length);
+        }
+      }
+
+      const timestamp = Date.parse(dateStr) || 0;
+      return { title, dateStr, timestamp, body };
     }
 
     async function initDescription() {
@@ -698,11 +996,173 @@
         if (!response.ok) return;
         const md = await response.text();
         if (md.trim()) {
-          descEl.innerHTML = renderMarkdownLite(md);
+          descEl.innerHTML = renderMarkdownBlocks(md);
         }
       } catch (err) {
       }
     }
+
+    function renderProjects() {
+      const listEl = document.getElementById("projectsList");
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = projects.filter(p => {
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.dateStr.toLowerCase().includes(q) ||
+          p.body.toLowerCase().includes(q) ||
+          p.file.toLowerCase().includes(q)
+        );
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        if (sortMode === "date-desc") {
+          return (b.timestamp || -b.order) - (a.timestamp || -a.order);
+        }
+        if (sortMode === "date-asc") {
+          return (a.timestamp || a.order) - (b.timestamp || b.order);
+        }
+        if (sortMode === "name-asc") {
+          return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+        }
+        if (sortMode === "name-desc") {
+          return b.title.localeCompare(a.title, undefined, { sensitivity: "base" });
+        }
+        return 0;
+      });
+
+      if (!sorted.length) {
+        listEl.innerHTML = `
+          <div class="cog-card project-card">
+            <div class="project-md">
+              <p>No projects match that search.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sorted.map(p => `
+        <article class="cog-card project-card">
+          <div class="project-top">
+            <div class="project-title">${formatInline(p.title)}</div>
+            ${p.dateStr ? `<div class="project-date">${formatInline(p.dateStr)}</div>` : ""}
+          </div>
+          <div class="project-md">
+            ${renderMarkdownBlocks(p.body)}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function scanProjectsFolder() {
+      try {
+        const res = await fetch("./projectsmd/", { cache: "no-store" });
+        if (!res.ok) return [];
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const found = [];
+        doc.querySelectorAll("a[href]").forEach(a => {
+          const href = a.getAttribute("href") || "";
+          const clean = href.split("?")[0].split("#")[0];
+          if (/\.md$/i.test(clean)) {
+            const name = decodeURIComponent(clean.split("/").pop());
+            if (name && !found.includes(name)) found.push(name);
+          }
+        });
+        return found;
+      } catch (err) {
+        return [];
+      }
+    }
+
+    async function initProjects() {
+      const listEl = document.getElementById("projectsList");
+      let entries = [];
+
+      try {
+        const res = await fetch("./projectsmd/index.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            entries = data.map(item => typeof item === "string" ? { file: item } : item);
+          } else if (data && typeof data === "object") {
+            entries = Object.entries(data).map(([key, val]) =>
+              typeof val === "string" ? { file: val, title: key } : { file: val.file || key, ...val }
+            );
+          }
+        }
+      } catch (err) {
+      }
+
+      if (!entries.length) {
+        const scanned = await scanProjectsFolder();
+        entries = scanned.map(file => ({ file }));
+      }
+
+      if (!entries.length) {
+        listEl.innerHTML = `
+          <div class="cog-card project-card">
+            <div class="project-md">
+              <p>Add project <code>.md</code> files inside <code>./projectsmd/</code> and list them in <code>./projectsmd/index.json</code>.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      projects = await Promise.all(
+        entries.map(async (entry, idx) => {
+          const rawFile = (entry.file || "").replace(/^\/+/, "");
+          const path = rawFile.startsWith("projectsmd/") ? `./${rawFile}` : `./projectsmd/${rawFile}`;
+          const fallbackTitle = entry.title || rawFile.replace(/\.md$/i, "").replace(/[-_]+/g, " ") || "Untitled Project";
+
+          try {
+            const res = await fetch(path, { cache: "no-store" });
+            if (!res.ok) throw new Error("Failed to load");
+            const md = await res.text();
+            const parsed = parseProjectMarkdown(md, fallbackTitle);
+            const finalTitle = entry.title || parsed.title;
+            const finalDateStr = entry.date || parsed.dateStr;
+            const finalTs = Date.parse(finalDateStr) || parsed.timestamp || (entries.length - idx);
+            return {
+              order: idx,
+              file: rawFile,
+              title: finalTitle,
+              dateStr: finalDateStr,
+              timestamp: finalTs,
+              body: parsed.body
+            };
+          } catch (err) {
+            return {
+              order: idx,
+              file: rawFile,
+              title: fallbackTitle,
+              dateStr: entry.date || "",
+              timestamp: Date.parse(entry.date || "") || (entries.length - idx),
+              body: `Could not load \`${path}\`.`
+            };
+          }
+        })
+      );
+
+      renderProjects();
+    }
+
+    document.getElementById("projectSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderProjects();
+    });
+
+    document.querySelectorAll(".sort-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sort-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        sortMode = btn.dataset.sort;
+        renderProjects();
+      });
+    });
 
     const carouselWrapper = document.getElementById("carouselWrapper");
     const siteFooter = document.getElementById("siteFooter");
@@ -710,7 +1170,7 @@
     const footerRight = document.getElementById("footerRight");
 
     let footerConfig = {
-      carousel_hover_note: "Yes, the carousel's a little blurry. No, its not on purpose.",
+      carousel_hover_note: "The carousel can get a bit blurry at times.",
       footer_hover_note: "Made by the man himself.",
       right_text: "Powered by Github Pages."
     };
@@ -794,6 +1254,7 @@
     setInterval(updateAgeAndClock, 1000);
     initSocials();
     initDescription();
+    initProjects();
     initFooter();
   </script>
 </body>
