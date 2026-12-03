@@ -1,6 +1,6 @@
 ---
-title: Hello Internet
-date: 2026-12-03
+title: "Hello Internet"
+date: "2026-12-03"
 ---
 
 I'm Cog, a small interneter, that just turned 16! (21st of November for those wondering)

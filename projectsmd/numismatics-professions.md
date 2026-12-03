@@ -1,6 +1,6 @@
 ---
-title: Create Cubic: Numismatics Villager Professions
-date: 2026-09-01
+title: "Create Cubic: Numismatics Villager Professions"
+date: "2026-09-01"
 ---
 Adds custom villager professions integrating Create and Create: Numismatics currency mechanics into Minecraft 1.21.1 (NeoForge).
 

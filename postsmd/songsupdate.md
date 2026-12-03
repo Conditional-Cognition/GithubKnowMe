@@ -1,6 +1,6 @@
 ---
-title: Songs???
-date: 2026-12-03
+title: "Songs???"
+date: "2026-12-03"
 ---
 
 I plan to make minor songs. Or share cool ones. Sorta both, for this projects tab.

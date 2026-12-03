@@ -1,6 +1,6 @@
 ---
-title: Cog's Client Modpack (MC 26.3)
-date: 2026-12-03
+title: "Cog's Client Modpack (MC 26.3)"
+date: "2026-12-03"
 ---
 
 Client-side Fabric modpack built for *Minecraft: Java Edition* 26.3 Fabric.
