@@ -1,0 +1,15 @@
+{
+  "mods": [
+    { "file": "./projectsmd/dungeonsport.md", "title": "DungeonsPort", "date": "2026-11-15" },
+    { "file": "./projectsmd/numismatics-professions.md", "title": "Numismatics Villager Professions", "date": "2026-09-10" }
+  ],
+  "modpacks": [
+    { "file": "./projectsmd/cogs_client_modpack.md", "title": "Cog's Client Modpack", "date": "2026-12-03" }
+  ],
+  "posts": [
+    { "file": "./postsmd/hello-internet.md", "title": "Hello Internet", "date": "2026-12-03" }
+  ],
+  "songs": [
+    { "file": "./postsmd/songsupdate.md", "title": "Haven't made a song yet", "date": "2026-12-03" }
+  ]
+}
