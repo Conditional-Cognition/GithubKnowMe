@@ -799,40 +799,38 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
 
-    function getBaseDirUrl() {
-      const href = window.location.href.split("#")[0].split("?")[0];
-      return href.endsWith("/") ? href : href.slice(0, href.lastIndexOf("/") + 1);
-    }
-
-    function toResolvedUrl(relPath) {
-      return new URL(relPath.replace(/^\.?\//, ""), getBaseDirUrl()).href;
-    }
-
     function resolveLogoSrc(logoValue) {
       if (!logoValue || typeof logoValue !== "string") return "";
       const trimmed = logoValue.trim();
       if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) {
         return trimmed;
       }
-      return toResolvedUrl(trimmed);
+      if (trimmed.startsWith("./") || trimmed.startsWith("/")) {
+        return trimmed;
+      }
+      return `./${trimmed}`;
     }
 
     function getCandidatePaths(fileValue) {
       if (!fileValue || typeof fileValue !== "string") return [];
-      const trimmed = fileValue.trim().replace(/^\/+/, "");
+      const trimmed = fileValue.trim().replace(/^\.?\//, "");
       if (/^https?:\/\//i.test(fileValue.trim())) return [fileValue.trim()];
 
       const candidates = [];
       const add = (p) => {
-        const clean = p.replace(/^\.?\//, "");
-        const resolved = toResolvedUrl(clean);
-        if (!candidates.includes(resolved)) candidates.push(resolved);
+        const norm = p.startsWith("./") ? p : `./${p}`;
+        if (!candidates.includes(norm)) candidates.push(norm);
       };
 
       add(trimmed);
-      const fileOnly = trimmed.includes("/") ? trimmed.split("/").pop() : trimmed;
-      add(`projectsmd/${fileOnly}`);
-      add(`postsmd/${fileOnly}`);
+      if (trimmed.includes("/")) {
+        const fileOnly = trimmed.split("/").pop();
+        add(`projectsmd/${fileOnly}`);
+        add(`postsmd/${fileOnly}`);
+      } else {
+        add(`projectsmd/${trimmed}`);
+        add(`postsmd/${trimmed}`);
+      }
       return candidates;
     }
 
@@ -994,7 +992,7 @@
 
     async function initSocials() {
       try {
-        const response = await fetch(toResolvedUrl("socials.json"), { cache: "no-store" });
+        const response = await fetch("./socials.json", { cache: "no-store" });
         if (!response.ok) throw new Error("Missing JSON");
         const json = await response.json();
         buildCarousel(json);
@@ -1147,7 +1145,7 @@
     async function initDescription() {
       const descEl = document.getElementById("descContent");
       try {
-        const response = await fetch(toResolvedUrl("desc.md"), { cache: "no-store" });
+        const response = await fetch("./desc.md", { cache: "no-store" });
         if (!response.ok) return;
         const md = await response.text();
         if (md.trim() && !/^\s*<!doctype html>/i.test(md) && !/^\s*<html/i.test(md)) {
@@ -1298,12 +1296,12 @@
       const listEl = document.getElementById("projectsList");
 
       try {
-        const res = await fetch(toResolvedUrl("index.json"), { cache: "no-store" });
+        const res = await fetch("./index.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
         const dataTabs = Object.keys(data);
-        if (!dataTabs.length) throw new Error("Empty index.json");
+        if (!dataTabs.length) throw new Error("Empty ./index.json");
 
         tabCategories = dataTabs.includes("all") ? dataTabs : ["all", ...dataTabs];
         activeTab = "all";
@@ -1331,7 +1329,7 @@
         listEl.innerHTML = `
           <div class="cog-card project-card">
             <div class="project-md">
-              <p>Could not load <code>index.json</code> (${formatInline(err && err.message ? err.message : "error")}).</p>
+              <p>Could not load <code>./index.json</code> (${formatInline(err && err.message ? err.message : "error")}).</p>
             </div>
           </div>
         `;
@@ -1383,7 +1381,7 @@
 
     async function initFooter() {
       try {
-        const response = await fetch(toResolvedUrl("footer.json"), { cache: "no-store" });
+        const response = await fetch("./footer.json", { cache: "no-store" });
         if (!response.ok) return;
         const data = await response.json();
         footerConfig = { ...footerConfig, ...data };
