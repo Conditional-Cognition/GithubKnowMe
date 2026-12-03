@@ -536,13 +536,34 @@
 
     .project-md p + p,
     .project-md p + ul,
+    .project-md p + table,
     .project-md ul + p,
-    .project-md ul + ul {
+    .project-md ul + ul,
+    .project-md table + p {
       margin-top: 0.6rem;
     }
 
     .project-md ul {
       padding-left: 1.25rem;
+    }
+
+    .project-md table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .project-md th,
+    .project-md td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      text-align: left;
+    }
+
+    .project-md th {
+      color: var(--text-main);
+      background: var(--bg);
+      font-weight: 600;
     }
 
     .project-md h3,
@@ -778,38 +799,40 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
 
+    function getBaseDirUrl() {
+      const href = window.location.href.split("#")[0].split("?")[0];
+      return href.endsWith("/") ? href : href.slice(0, href.lastIndexOf("/") + 1);
+    }
+
+    function toResolvedUrl(relPath) {
+      return new URL(relPath.replace(/^\.?\//, ""), getBaseDirUrl()).href;
+    }
+
     function resolveLogoSrc(logoValue) {
       if (!logoValue || typeof logoValue !== "string") return "";
       const trimmed = logoValue.trim();
       if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) {
         return trimmed;
       }
-      if (trimmed.startsWith("./") || trimmed.startsWith("/")) {
-        return trimmed;
-      }
-      return `./${trimmed}`;
+      return toResolvedUrl(trimmed);
     }
 
     function getCandidatePaths(fileValue) {
       if (!fileValue || typeof fileValue !== "string") return [];
-      const trimmed = fileValue.trim().replace(/^\.?\//, "");
+      const trimmed = fileValue.trim().replace(/^\/+/, "");
       if (/^https?:\/\//i.test(fileValue.trim())) return [fileValue.trim()];
 
       const candidates = [];
       const add = (p) => {
-        const norm = p.startsWith("./") ? p : `./${p}`;
-        if (!candidates.includes(norm)) candidates.push(norm);
+        const clean = p.replace(/^\.?\//, "");
+        const resolved = toResolvedUrl(clean);
+        if (!candidates.includes(resolved)) candidates.push(resolved);
       };
 
       add(trimmed);
-      if (trimmed.includes("/")) {
-        const fileOnly = trimmed.split("/").pop();
-        add(`projectsmd/${fileOnly}`);
-        add(`postsmd/${fileOnly}`);
-      } else {
-        add(`projectsmd/${trimmed}`);
-        add(`postsmd/${trimmed}`);
-      }
+      const fileOnly = trimmed.includes("/") ? trimmed.split("/").pop() : trimmed;
+      add(`projectsmd/${fileOnly}`);
+      add(`postsmd/${fileOnly}`);
       return candidates;
     }
 
@@ -971,7 +994,7 @@
 
     async function initSocials() {
       try {
-        const response = await fetch("./socials.json", { cache: "no-store" });
+        const response = await fetch(toResolvedUrl("socials.json"), { cache: "no-store" });
         if (!response.ok) throw new Error("Missing JSON");
         const json = await response.json();
         buildCarousel(json);
@@ -1005,8 +1028,18 @@
         .replace(/`(.+?)`/g, "<code>$1</code>");
     }
 
+    function splitTableRow(rowLine) {
+      const trimmed = rowLine.trim().replace(/^\|/, "").replace(/\|$/, "");
+      return trimmed.split("|").map(cell => cell.trim());
+    }
+
+    function isTableSeparator(line) {
+      const cells = splitTableRow(line);
+      return cells.length > 0 && cells.every(c => /^:?-{2,}:?$/.test(c));
+    }
+
     function renderMarkdownBlocks(mdText) {
-      const lines = mdText.replace(/\r\n/g, "\n").split("\n");
+      const lines = mdText.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").split("\n");
       const out = [];
       let para = [];
       let list = [];
@@ -1025,11 +1058,34 @@
         }
       }
 
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i].trim();
         if (!line) {
           flushPara();
           flushList();
+          i++;
+          continue;
+        }
+
+        if (
+          line.includes("|") &&
+          i + 1 < lines.length &&
+          lines[i + 1].trim().includes("|") &&
+          isTableSeparator(lines[i + 1].trim())
+        ) {
+          flushPara();
+          flushList();
+          const headers = splitTableRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].trim().includes("|") && !isTableSeparator(lines[i].trim())) {
+            rows.push(splitTableRow(lines[i].trim()));
+            i++;
+          }
+          const thead = `<thead><tr>${headers.map(h => `<th>${formatInline(h)}</th>`).join("")}</tr></thead>`;
+          const tbody = `<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${formatInline(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+          out.push(`<table>${thead}${tbody}</table>`);
           continue;
         }
 
@@ -1038,6 +1094,7 @@
           flushPara();
           flushList();
           out.push(`<h3>${formatInline(headingMatch[1])}</h3>`);
+          i++;
           continue;
         }
 
@@ -1045,11 +1102,13 @@
         if (listMatch) {
           flushPara();
           list.push(listMatch[1]);
+          i++;
           continue;
         }
 
         flushList();
         para.push(line);
+        i++;
       }
 
       flushPara();
@@ -1088,10 +1147,10 @@
     async function initDescription() {
       const descEl = document.getElementById("descContent");
       try {
-        const response = await fetch("./desc.md", { cache: "no-store" });
+        const response = await fetch(toResolvedUrl("desc.md"), { cache: "no-store" });
         if (!response.ok) return;
         const md = await response.text();
-        if (md.trim()) {
+        if (md.trim() && !/^\s*<!doctype html>/i.test(md) && !/^\s*<html/i.test(md)) {
           descEl.innerHTML = renderMarkdownBlocks(md);
         }
       } catch (err) {
@@ -1180,17 +1239,25 @@
     }
 
     async function fetchFirstAvailableMarkdown(candidates) {
+      let lastReason = "no candidate paths";
       for (const candidate of candidates) {
         try {
           const res = await fetch(candidate, { cache: "no-store" });
-          if (res.ok) {
-            const text = await res.text();
-            return { ok: true, path: candidate, text };
+          if (!res.ok) {
+            lastReason = `HTTP ${res.status}`;
+            continue;
           }
+          const text = await res.text();
+          if (/^\s*<!doctype html>/i.test(text) || /^\s*<html/i.test(text)) {
+            lastReason = "returned HTML page instead of Markdown";
+            continue;
+          }
+          return { ok: true, path: candidate, text, reason: "" };
         } catch (err) {
+          lastReason = err && err.message ? err.message : "network error";
         }
       }
-      return { ok: false, path: candidates[0] || "", text: "" };
+      return { ok: false, path: candidates[0] || "", text: "", reason: lastReason };
     }
 
     async function loadEntryItem(entry, idx, totalCount, category, globalOrder) {
@@ -1223,7 +1290,7 @@
         title: fallbackTitle,
         dateStr: entry.date || "",
         timestamp: Date.parse(entry.date || "") || (totalCount - idx),
-        body: `Could not load \`${fetched.path}\` (check file path, filename casing, and that the file is committed to the branch).`
+        body: `Could not load \`${fetched.path}\` (${fetched.reason}). Check file path, casing, and GitHub Pages deployment.`
       };
     }
 
@@ -1231,12 +1298,12 @@
       const listEl = document.getElementById("projectsList");
 
       try {
-        const res = await fetch("./index.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("Missing ./index.json");
+        const res = await fetch(toResolvedUrl("index.json"), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
         const dataTabs = Object.keys(data);
-        if (!dataTabs.length) throw new Error("Empty ./index.json");
+        if (!dataTabs.length) throw new Error("Empty index.json");
 
         tabCategories = dataTabs.includes("all") ? dataTabs : ["all", ...dataTabs];
         activeTab = "all";
@@ -1264,7 +1331,7 @@
         listEl.innerHTML = `
           <div class="cog-card project-card">
             <div class="project-md">
-              <p>Could not load <code>./index.json</code>.</p>
+              <p>Could not load <code>index.json</code> (${formatInline(err && err.message ? err.message : "error")}).</p>
             </div>
           </div>
         `;
@@ -1316,7 +1383,7 @@
 
     async function initFooter() {
       try {
-        const response = await fetch("./footer.json", { cache: "no-store" });
+        const response = await fetch(toResolvedUrl("footer.json"), { cache: "no-store" });
         if (!response.ok) return;
         const data = await response.json();
         footerConfig = { ...footerConfig, ...data };
