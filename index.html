@@ -9,21 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    @font-face {
-      font-family: 'Titillium Web';
-      src: url('./TitilliumWeb-Regular.ttf') format('truetype');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Titillium Web';
-      src: url('./TitilliumWeb-SemiBold.ttf') format('truetype');
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
       --bg: #000000;
       --surface: #201D28;
@@ -1390,6 +1375,8 @@
       right_text: "Powered by Github Pages."
     };
 
+    footerRight.textContent = footerConfig.right_text;
+
     carouselWrapper.addEventListener("mouseenter", () => {
       if (window.matchMedia("(max-width: 580px)").matches) return;
       footerLeft.textContent = footerConfig.carousel_hover_note;
@@ -1409,17 +1396,6 @@
     siteFooter.addEventListener("mouseleave", () => {
       siteFooter.classList.remove("show-left-note");
     });
-
-    async function initFooter() {
-      try {
-        const response = await fetch("./footer.json", { cache: "no-store" });
-        if (!response.ok) return;
-        const data = await response.json();
-        footerConfig = { ...footerConfig, ...data };
-        footerRight.textContent = footerConfig.right_text;
-      } catch (err) {
-      }
-    }
 
     prevBtn.addEventListener("click", () => stepSlide(-1));
     nextBtn.addEventListener("click", () => stepSlide(1));
@@ -1472,7 +1448,6 @@
     initSocials();
     initDescription();
     initProjects();
-    initFooter();
   </script>
 </body>
 </html>
