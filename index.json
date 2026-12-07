@@ -7,7 +7,8 @@
     { "file": "./projectsmd/cogs_client_modpack.md", "title": "Cog's Client Modpack", "date": "2026-12-03" }
   ],
   "posts": [
-    { "file": "./postsmd/hello-internet.md", "title": "Hello Internet", "date": "2026-12-03" }
+    { "file": "./postsmd/hello-internet.md", "title": "Hello Internet", "date": "2026-12-03" },
+    { "file": "./postsmd/memorial-aero-smp.md", "title": "Memorial of valeriomastroco", "date": "2026-12-07" }
   ],
   "songs": [
     { "file": "./postsmd/songsupdate.md", "title": "Haven't made a song yet", "date": "2026-12-03" }
